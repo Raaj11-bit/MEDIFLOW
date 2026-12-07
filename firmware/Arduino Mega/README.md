@@ -30,7 +30,7 @@ The Arduino Mega is part of the MEDIFLOW controller network.
 - **Raspberry Pi Pico:** Receives RFID information through serial communication.
 - **ESP8266 D1 Mini:** Provides the network communication pathway between the dispenser and the backend server.
 
-## Firmware File
+## Firmware File 
 
 `mediflow_mega.ino` — Main Arduino Mega controller firmware.
 
