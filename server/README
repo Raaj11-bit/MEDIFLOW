@@ -1,5 +1,0 @@
-*Backend & API8
-
-This directory contains the MEDIFLOW backend implementation, developed using Node.js and Express.
-
-It handles application logic, authentication, database operations, prescription management, inventory management and communication with dispenser hardware.
