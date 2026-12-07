@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MediFlow · Patient registration</title>
+<link rel="stylesheet" href="/css/style.css">
+<style>
+  select { width:100%; padding:.62rem .8rem; border:1px solid #d6dee7; border-radius:10px; background:#fbfcfd; color:var(--ink); font:inherit; }
+  select:focus { outline:none; border-color:var(--brand); box-shadow:0 0 0 3px rgba(47,125,142,.15); background:#fff; }
+  .note { background:var(--brand-soft); border-radius:10px; padding:.7rem .9rem; font-size:.92rem; margin:.2rem 0 .4rem; }
+  .req { color:var(--bad); }
+  @media print { .topbar, #formCard, .noprint { display:none !important; } body { background:#fff; } }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo">+</span>MediFlow<small>Patient registration</small></div>
+  <a href="/login.html" class="who">Staff login</a>
+</header>
+<main class="wrap" style="max-width:640px">
+
+  <section class="card" id="formCard">
+    <h2>Create your MediFlow ID</h2>
+    <p class="note">You don’t need an ID to get a prescription. Registering keeps all your prescriptions together under one ID.</p>
+    <form id="form" novalidate>
+      <label for="name">Full name <span class="req">*</span></label>
+      <input id="name" autocomplete="name">
+      <div class="row">
+        <div><label for="dob">Date of birth <span class="req">*</span></label><input id="dob" type="date"></div>
+        <div><label for="sex">Sex <span class="req">*</span></label>
+          <select id="sex"><option value="">Choose…</option><option value="female">Female</option><option value="male">Male</option><option value="other">Other</option></select></div>
+        <div><label for="phone">Phone number <span class="req">*</span></label><input id="phone" type="tel" inputmode="numeric" maxlength="16" autocomplete="tel" placeholder="10-digit mobile number"></div>
+        <div><label for="weight">Weight in kg (optional)</label><input id="weight" type="number" min="1" max="400" step="0.1"></div>
+        <div><label for="pin">Create a 4-digit PIN <span class="req">*</span></label><input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password"></div>
+        <div><label for="pin2">Repeat the PIN <span class="req">*</span></label><input id="pin2" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password"></div>
+      </div>
+      <p class="hint">Your phone number is only saved for now. No messages are sent yet.</p>
+      <p class="hint">Keep your PIN private. You will use it, with your ID, to view your prescriptions later.</p>
+      <button class="big" id="go" type="submit">Register</button>
+      <p class="msg err" id="msg" role="alert"></p>
+    </form>
+  </section>
+
+  <section class="card result" id="done" hidden>
+    <h3>Registration complete</h3>
+    <p id="hello" style="margin:.4rem 0 0"></p>
+    <p class="hint">Your MediFlow ID is:</p>
+    <div class="code" id="pid"></div>
+    <p class="hint">Write it down or print this page. Tell your doctor this ID at your next visit.</p>
+    <div class="actions noprint" style="margin-top:.8rem">
+      <button id="print">Print</button>
+      <a href="/register.html">Register another person</a>
+    </div>
+  </section>
+
+</main>
+<script src="/js/register.js"></script>
+</body>
+</html>

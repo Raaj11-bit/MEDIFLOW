@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MediFlow login</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<main class="login-box">
+  <div class="panel">
+    <h1><span class="logo">+</span>MediFlow</h1>
+    <p class="hint">Sign in with your doctor or staff ID.</p>
+    <label for="u">ID</label>
+    <input id="u" autocomplete="username" autofocus>
+    <label for="p">Password</label>
+    <input id="p" type="password" autocomplete="current-password">
+    <button class="big" id="go">Sign in</button>
+    <p class="msg err" id="msg" role="alert"></p>
+  </div>
+</main>
+<script src="/js/login.js"></script>
+</body>
+</html>
